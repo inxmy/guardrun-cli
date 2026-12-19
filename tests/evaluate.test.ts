@@ -37,6 +37,21 @@ test('rejects length rules without bounds', () => {
 kind=length`), /needs min or max/);
 });
 
+test('rejects invalid regex patterns', () => {
+  assert.throws(() => parseRules(`[bad]
+kind=regex
+pattern=[
+`), /invalid pattern/);
+});
+
+test('rejects length rules where min exceeds max', () => {
+  assert.throws(() => parseRules(`[bad]
+kind=length
+min=10
+max=4
+`), /min greater than max/);
+});
+
 test('regex rule passes when the forbidden pattern is absent', () => {
   const rule = parseRules(`[no-error]
 kind=regex
